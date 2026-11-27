@@ -1,4 +1,4 @@
-package com.nexora.nextblack.code.jsonconf;
+package com.nexora.source.code.jsonconf;
 
 import com.google.gson.Gson;
 

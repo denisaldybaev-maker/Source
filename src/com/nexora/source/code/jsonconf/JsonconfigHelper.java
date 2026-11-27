@@ -1,4 +1,4 @@
-package com.nexora.nextblack.code.jsonconf;
+package com.nexora.source.code.jsonconf;
 
 public class JsonconfigHelper {
     public int winGameJ;

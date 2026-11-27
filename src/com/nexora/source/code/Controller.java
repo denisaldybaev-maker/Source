@@ -1,7 +1,7 @@
-package com.nexora.nextblack.code;
+package com.nexora.source.code;
 
-import com.nexora.nextblack.code.jsonconf.Jsonconfig;
-import com.nexora.nextblack.code.jsonconf.JsonconfigPlusWin;
+import com.nexora.source.code.jsonconf.Jsonconfig;
+import com.nexora.source.code.jsonconf.JsonconfigPlusWin;
 
 import javax.swing.*;
 import java.awt.*;
@@ -12,10 +12,10 @@ import java.util.Random;
 public class Controller extends JPanel {
     Random random = new Random();
     Jsonconfig jsonconfig = new Jsonconfig();
-    int x = random.nextInt(550);
-    int y = random.nextInt(350);
-    int x1 = 140;
-    int y1 = 140;
+    private int x = random.nextInt(550);
+    private int y = random.nextInt(350);
+    private int x1 = 140;
+    private int y1 = 140;
     public Controller() {
         jsonconfig.SJsonconfig();
         System.out.println(x + ", " + y);
@@ -38,7 +38,7 @@ public class Controller extends JPanel {
     }
 
     public static void SController() {
-        com.nexora.nextblack.code.Controller SGame = new com.nexora.nextblack.code.Controller();
+        Controller SGame = new Controller();
 
         JFrame window = new JFrame("NextBlack");
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

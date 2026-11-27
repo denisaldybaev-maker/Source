@@ -1,9 +1,7 @@
-package com.nexora.nextblack.code.jsonconf;
+package com.nexora.source.code.jsonconf;
 
 import com.google.gson.Gson;
-import com.nexora.nextblack.code.Main;
 
-import javax.swing.*;
 import java.nio.file.Path;
 import java.nio.file.Files;
 
