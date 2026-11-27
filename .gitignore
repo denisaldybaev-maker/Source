@@ -1,4 +1,6 @@
 ### IntelliJ IDEA ###
+META-INF/
+.idea/
 out/
 !**/src/main/**/out/
 !**/src/test/**/out/
@@ -12,6 +14,7 @@ out/
 .settings
 .springBeans
 .sts4-cache
+.gitignore
 bin/
 !**/src/main/**/bin/
 !**/src/test/**/bin/
