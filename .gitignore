@@ -4,6 +4,7 @@ META-INF/
 out/
 !**/src/main/**/out/
 !**/src/test/**/out/
+!.idea/artifacts
 .kotlin
 
 ### Eclipse ###
@@ -15,6 +16,7 @@ out/
 .springBeans
 .sts4-cache
 .gitignore
+jfyjkuy.iml
 bin/
 !**/src/main/**/bin/
 !**/src/test/**/bin/
