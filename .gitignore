@@ -16,6 +16,7 @@ out/
 .springBeans
 .sts4-cache
 .gitignore
+IdeaProjects.iml
 jfyjkuy.iml
 bin/
 !**/src/main/**/bin/
