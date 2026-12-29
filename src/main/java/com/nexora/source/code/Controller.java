@@ -26,7 +26,6 @@ public class Controller extends JPanel {
         addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
-                if (x == x1 && y == y1) Win();
                 int Key = e.getKeyCode();
                 if (Key == KeyEvent.VK_W) y1 -= speed;
                 if (Key == KeyEvent.VK_S) y1 += speed;
@@ -37,6 +36,7 @@ public class Controller extends JPanel {
                 if (Key == KeyEvent.VK_F12) passkey();
                 if (speed < 1) speed = 1;
                 if (speed > 10) speed = 10;
+                if (x == x1 && y == y1) Win();
                 repaint();
             }
         });
