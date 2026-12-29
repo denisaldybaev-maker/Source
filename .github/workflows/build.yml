@@ -15,9 +15,10 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: action/setup-java@v4
         with:
-          name: Set up JDK
-          uses: action/setup-java@v4
           java-version: '27'
           distribution: 'temurin'
 
