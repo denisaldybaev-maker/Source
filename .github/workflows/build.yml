@@ -1,4 +1,4 @@
-name: Build and Release JAR
+name: Build and Release (JAR, EXE, AppImage)
 
 on:
   push:
@@ -9,23 +9,110 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  # 1. Сборка универсального JAR
+  build-jar:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up JDK
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           java-version: '27'
           distribution: 'temurin'
 
-      - name: Build JAR with Gradle
+      - name: Build JAR
         run: chmod +x gradlew && ./gradlew jar
 
-      - name: Create Release
+      - name: Upload JAR to Release
         uses: softprops/action-gh-release@v2
         with:
           files: build/libs/Source.jar
+
+  # 2. Сборка Windows (.exe в виде портативного архива с встроенной Java)
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '27'
+          distribution: 'temurin'
+
+      - name: Build JAR
+        run: ./gradlew jar
+
+      - name: Package EXE via jpackage
+        shell: pwsh
+        run: |
+          jpackage `
+            --type app-image `
+            --input build/libs `
+            --name Source `
+            --main-jar Source.jar `
+            --dest dist
+
+      - name: Zip Windows app-image
+        shell: pwsh
+        run: Compress-Archive -Path dist/Source/* -DestinationPath Source-windows.zip
+
+      - name: Upload Windows EXE to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Source-windows.zip
+
+  # 3. Сборка Linux (.AppImage)
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '27'
+          distribution: 'temurin'
+
+      - name: Build JAR
+        run: chmod +x gradlew && ./gradlew jar
+
+      - name: Create app-image via jpackage
+        run: |
+          jpackage \
+            --type app-image \
+            --input build/libs \
+            --name Source \
+            --main-jar Source.jar \
+            --dest dist
+
+      - name: Build AppImage
+        run: |
+          mkdir -p Source.AppDir/usr
+          cp -r dist/Source/* Source.AppDir/usr/
+          
+          cat << 'EOF' > Source.AppDir/AppRun
+          #!/bin/bash
+          HERE="$(dirname "$(readlink -f "${0}")")"
+          exec "$HERE/usr/bin/Source" "$@"
+          EOF
+          chmod +x Source.AppDir/AppRun
+
+          cat << 'EOF' > Source.AppDir/Source.desktop
+          [Desktop Entry]
+          Name=Source
+          Exec=Source
+          Icon=Source
+          Type=Application
+          Categories=Utility;
+          EOF
+
+          # Заглушка иконки 1x1 PNG (замените на свою 256x256 при необходимости)
+          echo "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" | base64 -d > Source.AppDir/Source.png
+
+          wget -q https://github.com
+          chmod +x appimagetool-x86_64.AppImage
+          ARCH=x86_64 ./appimagetool-x86_64.AppImage --appimage-extract-and-run Source.AppDir Source-x86_64.AppImage
+
+      - name: Upload AppImage to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Source-x86_64.AppImage
