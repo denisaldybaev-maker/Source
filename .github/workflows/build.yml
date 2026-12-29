@@ -1,0 +1,28 @@
+name: Build and Release JAR
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@u4
+        with:
+          java-version: '27'
+          distribution: 'temurin'
+
+      - name: Build JAR with Gradle
+        run: chmod +x gradlew && ./gradlew jar
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/libs/Source.jar
